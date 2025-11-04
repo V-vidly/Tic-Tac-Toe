@@ -4,125 +4,42 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Tic-Tac-Toe Game</title>
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            min-height: 100vh;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            padding: 20px;
-        }
-
-        .container {
-            background: white;
-            border-radius: 20px;
-            padding: 40px;
-            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
-            text-align: center;
-            max-width: 500px;
-            width: 100%;
-        }
-
-        h1 {
-            color: #333;
-            margin-bottom: 10px;
-            font-size: 2.5em;
-        }
-
-        .status {
-            font-size: 1.2em;
-            margin-bottom: 30px;
-            color: #666;
-            font-weight: 500;
-        }
-
-        .board {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 10px;
-            margin-bottom: 30px;
-            background: #f0f0f0;
-            padding: 10px;
-            border-radius: 10px;
-        }
-
-        .cell {
-            aspect-ratio: 1;
-            background: white;
-            border: none;
-            border-radius: 8px;
-            font-size: 3em;
-            font-weight: bold;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            color: #333;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .cell:hover:not(:disabled) {
-            background: #e0e0e0;
-            transform: scale(1.05);
-        }
-
-        .cell:disabled {
-            cursor: not-allowed;
-        }
-
-        .cell.x {
-            color: #667eea;
-        }
-
-        .cell.o {
-            color: #764ba2;
-        }
-
-        .reset-btn {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: white;
-            border: none;
-            padding: 15px 40px;
-            font-size: 1.1em;
-            border-radius: 50px;
-            cursor: pointer;
-            font-weight: bold;
-            transition: transform 0.2s ease, box-shadow 0.2s ease;
-            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
-        }
-
-        .reset-btn:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.6);
-        }
-
-        .reset-btn:active {
-            transform: translateY(0);
-        }
-
-        .winner {
-            color: #4caf50;
-            font-weight: bold;
-        }
-
-        .draw {
-            color: #ff9800;
-            font-weight: bold;
-        }
-    </style>
+    <link rel="stylesheet" href="styles.css">
 </head>
 <body>
     <div class="container">
         <h1>Tic-Tac-Toe</h1>
         <div class="status" id="status">Player X's turn</div>
+        
+        <div class="skin-selector">
+            <div class="player-skin-selector">
+                <div class="player-label">Player X Skins</div>
+                <div class="skin-options" id="skinOptionsX">
+                    <button class="skin-option selected" data-skin="X" data-player="X">X</button>
+                    <button class="skin-option" data-skin="❌" data-player="X">❌</button>
+                    <button class="skin-option" data-skin="✖" data-player="X">✖</button>
+                    <button class="skin-option" data-skin="⚔" data-player="X">⚔</button>
+                    <button class="skin-option" data-skin="🔥" data-player="X">🔥</button>
+                    <button class="skin-option" data-skin="⭐" data-player="X">⭐</button>
+                    <button class="skin-option" data-skin="💎" data-player="X">💎</button>
+                    <button class="skin-option" data-skin="🎯" data-player="X">🎯</button>
+                </div>
+            </div>
+            <div class="player-skin-selector">
+                <div class="player-label player-o">Player O Skins</div>
+                <div class="skin-options" id="skinOptionsO">
+                    <button class="skin-option selected" data-skin="O" data-player="O">O</button>
+                    <button class="skin-option" data-skin="⭕" data-player="O">⭕</button>
+                    <button class="skin-option" data-skin="◯" data-player="O">◯</button>
+                    <button class="skin-option" data-skin="🛡" data-player="O">🛡</button>
+                    <button class="skin-option" data-skin="🌙" data-player="O">🌙</button>
+                    <button class="skin-option" data-skin="✨" data-player="O">✨</button>
+                    <button class="skin-option" data-skin="💫" data-player="O">💫</button>
+                    <button class="skin-option" data-skin="🎪" data-player="O">🎪</button>
+                </div>
+            </div>
+        </div>
+
         <div class="board" id="board">
             <button class="cell" data-index="0"></button>
             <button class="cell" data-index="1"></button>
@@ -137,88 +54,7 @@
         <button class="reset-btn" id="resetBtn">Reset Game</button>
     </div>
 
-    <script>
-        const cells = document.querySelectorAll('.cell');
-        const statusEl = document.getElementById('status');
-        const resetBtn = document.getElementById('resetBtn');
-
-        let board = ['', '', '', '', '', '', '', '', ''];
-        let currentPlayer = 'X';
-        let gameActive = true;
-
-        const winningConditions = [
-            [0, 1, 2],
-            [3, 4, 5],
-            [6, 7, 8],
-            [0, 3, 6],
-            [1, 4, 7],
-            [2, 5, 8],
-            [0, 4, 8],
-            [2, 4, 6]
-        ];
-
-        function handleCellClick(e) {
-            const cell = e.target;
-            const index = parseInt(cell.getAttribute('data-index'));
-
-            if (board[index] !== '' || !gameActive) {
-                return;
-            }
-
-            board[index] = currentPlayer;
-            cell.textContent = currentPlayer;
-            cell.classList.add(currentPlayer.toLowerCase());
-            cell.disabled = true;
-
-            if (checkWinner()) {
-                statusEl.textContent = `Player ${currentPlayer} wins!`;
-                statusEl.classList.add('winner');
-                gameActive = false;
-                return;
-            }
-
-            if (checkDraw()) {
-                statusEl.textContent = "It's a draw!";
-                statusEl.classList.add('draw');
-                gameActive = false;
-                return;
-            }
-
-            currentPlayer = currentPlayer === 'X' ? 'O' : 'X';
-            statusEl.textContent = `Player ${currentPlayer}'s turn`;
-        }
-
-        function checkWinner() {
-            return winningConditions.some(condition => {
-                const [a, b, c] = condition;
-                return board[a] && board[a] === board[b] && board[a] === board[c];
-            });
-        }
-
-        function checkDraw() {
-            return board.every(cell => cell !== '');
-        }
-
-        function resetGame() {
-            board = ['', '', '', '', '', '', '', '', ''];
-            currentPlayer = 'X';
-            gameActive = true;
-            statusEl.textContent = `Player ${currentPlayer}'s turn`;
-            statusEl.classList.remove('winner', 'draw');
-
-            cells.forEach(cell => {
-                cell.textContent = '';
-                cell.disabled = false;
-                cell.classList.remove('x', 'o');
-            });
-        }
-
-        cells.forEach(cell => {
-            cell.addEventListener('click', handleCellClick);
-        });
-
-        resetBtn.addEventListener('click', resetGame);
-    </script>
+    <script src="script.js"></script>
 </body>
 </html>
 
